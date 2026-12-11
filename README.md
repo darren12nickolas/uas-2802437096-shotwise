@@ -2,105 +2,81 @@
 
 ## Predicting Basketball Shot Success and Optimizing Offensive Shot Selection through Enterprise Analytics
 
-### Project Overview
+**Student Name:** [Darren Nickolas Suciawan]  
+**NIM:** [2802437096]  
+**Class:** LA18  
+**Course:** Enterprise Analytics (ISYS6933003)  
+**Lecturer:** Richard Wiputra  
 
-SHOTWISE is an Enterprise Analytics final project that analyzes historical NBA shooting data to understand shooting performance, predict shot success probability, and develop data-driven offensive shot selection recommendations.
+## 1. Project Overview
 
-### Organization and Business Case
+SHOTWISE is an Enterprise Analytics final project that uses historical NBA shooting data to evaluate shooting efficiency, predict shot success probabilities, and optimize offensive shot selection for the Golden State Warriors. The project integrates descriptive, predictive, and prescriptive analytics to support data-driven decision-making for coaching staff and basketball analysts. League-wide NBA data is used for predictive modeling and performance benchmarking.
 
-- **Organization:** Golden State Warriors
-- **Industry:** Professional Sports and Entertainment
-- **Business Function:** Basketball Operations and Performance Analytics
-- **Primary Stakeholders:** Coaching Staff and Performance Analysts
-- **Business Objective:** Improve offensive scoring efficiency through data-driven shot selection.
+## 2. Dataset
 
-The project utilizes league-wide NBA historical data for analytical model development while focusing on the Golden State Warriors for organization-specific insights and recommendations.
+- **Dataset:** NBA Shot Details
+- **Original Source:** NBA Stats
+- **Repository:** shufinskiy/nba_data
+- **Format:** CSV
+- **Granularity:** Individual shot attempt
+- **Total Raw Records:** 655,446
 
-This project is an independent academic case study and is not officially affiliated with the Golden State Warriors or the NBA.
+### Selected Seasons
 
-### Dataset
-
-The project uses historical NBA regular season shot details from three seasons:
-
-| Dataset | NBA Season |
+| Season | Dataset File |
 |---|---|
-| shotdetail_2022.csv | 2022/2023 |
-| shotdetail_2023.csv | 2023/2024 |
-| shotdetail_2024.csv | 2024/2025 |
+| 2022/2023 | shotdetail_2022.csv |
+| 2023/2024 | shotdetail_2023.csv |
+| 2024/2025 | shotdetail_2024.csv |
 
-**Dataset Overview:**
+**Dataset Source:**  
+https://github.com/shufinskiy/nba_data/tree/main/datasets
 
-- Total shot attempts: 655,446
-- Total variables: 24
-- Total games: 3,690
-- NBA teams: 30
-- Data format: CSV
+**License:**  
+Apache License 2.0 (source repository; subject to verification). The underlying NBA statistics may be subject to separate usage conditions.
 
-**Data Source:**
+## 3. Key Analytical Questions
 
-https://github.com/shufinskiy/nba_data
+### Descriptive Analytics
 
-**Repository License:** Apache License 2.0
+Which shot categories provide the highest historical scoring efficiency for the Golden State Warriors compared with the NBA benchmark?
 
-The dataset originates from NBA historical statistics. The repository license does not necessarily extend to the underlying NBA data.
+### Predictive Analytics
 
-### Analytical Approaches
+How accurately can shot characteristics predict the probability of a successful basketball shot in an unseen NBA season?
 
-#### Descriptive Analytics
+### Prescriptive Analytics
 
-Analyze historical shooting patterns, shot distribution, player performance, and scoring efficiency.
+How should the Golden State Warriors redistribute their shot attempts to maximize expected points under realistic constraints?
 
-#### Predictive Analytics
+## 4. Dashboard
 
-Develop a machine learning classification model to estimate the probability of successful basketball shots.
+**Planned dashboard location:** `dashboard/dashboard.html`
 
-#### Prescriptive Analytics
+The interactive dashboard will present shooting performance, predictive insights, and recommended shot allocation strategies.
 
-Develop a constrained optimization approach to recommend shot distributions that maximize expected points.
+**Status:** Under development.
 
-### Project Workflow
+## 5. Instructions to Run the Notebook
 
-1. Dataset and Business Case
-2. Data Pipeline Design
-3. Data Preprocessing
-4. Descriptive Analytics
-5. Predictive Analytics
-6. Prescriptive Analytics
-7. Interactive Dashboard Development
-8. Final Report and Documentation
+1. Download or clone this repository.
+2. Install the required Python libraries using `pip install -r requirements.txt`.
+3. Download the selected datasets from the source repository if they are not included.
+4. Place the CSV files inside the `data/raw/` directory.
+5. Open `notebook/2802437096_analysis.ipynb` using Google Colab or Jupyter Notebook.
+6. Configure the project working directory if necessary.
+7. Restart the runtime and run all cells sequentially.
 
-### Project Deliverables
+These instructions will be finalized after notebook development and testing.
 
-- Python Analysis Notebook (.ipynb)
-- Data Pipeline Documentation
-- Interactive Analytics Dashboard
-- Final Project Report (PDF or DOCX)
+## 6. AI Usage Disclosure
 
-### Technologies
+OpenAI ChatGPT has been used to assist with project planning, analytical methodology, Python code development, debugging guidance, and documentation drafting.
 
-- Python
-- Google Colab
-- Google Drive
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- SciPy
-- Plotly
-- GitHub
-- GitHub Pages
+The student is responsible for reviewing the generated code, validating the analytical results, interpreting the findings, and understanding all submitted work.
 
-### Project Status
+No AI-generated or synthetic data is used in this project.
 
-Work in Progress — Business Understanding and Project Preparation.
+## 7. Project Status
 
-### AI Usage Disclosure
-
-Generative AI is used to support project planning, coding assistance, documentation, debugging, and conceptual understanding.
-
-The implementation, analytical results, and business interpretations will be reviewed and validated by the student.
-
-### Disclaimer
-
-This project is developed for academic and educational purposes. The analytical recommendations are intended to support decision-making and do not represent official strategies or recommendations from the NBA or the Golden State Warriors.
+Under development — Enterprise Analytics UAS Take-Home Project.
