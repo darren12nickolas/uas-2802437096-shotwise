@@ -61,7 +61,7 @@ Historical shot distribution and scoring productivity are evaluated across seven
 
 ### Predictive Analytics
 
-Historical NBA shot characteristics are used to estimate shot success probabilities. Predictive results are evaluated using the independent 2024/2025 season.
+Historical NBA shot characteristics are used to estimate shot success probabilities using Logistic Regression and XGBoost. The 2022/2023 season is used for initial training and the 2023/2024 season for validation and model selection. The selected model is retrained on the development seasons and evaluated on the independent 2024/2025 season. SHAP supports model explainability.
 
 ### Prescriptive Analytics
 
@@ -126,57 +126,60 @@ These results represent model-based estimates rather than guaranteed or causally
 
 ### Descriptive Analytics
 
-![Descriptive Analytics](screenshots/01_descriptive_analytics.png)
+![Descriptive Analytics](dashboard/screenshots/01_descriptive_analytics.png)
 
 ### Predictive Analytics
 
-![Predictive Analytics](screenshots/02_predictive_analytics.png)
+![Predictive Analytics](dashboard/screenshots/02_predictive_analytics.png)
 
 ### Actual vs Predicted Scoring
 
-![Actual vs Predicted Scoring](screenshots/03_actual_vs_predicted_scoring.png)
+![Actual vs Predicted Scoring](dashboard/screenshots/03_actual_vs_predicted_scoring.png)
 
 ### Interactive Player and Shot Zone Filtering
 
-![Player and Shot Zone Filter](screenshots/04_player_zone_filter.png)
+![Player and Shot Zone Filter](dashboard/screenshots/04_player_zone_filter.png)
 
 ### Prescriptive Analytics
 
-![Prescriptive Analytics](screenshots/05_prescriptive_analytics.png)
+![Prescriptive Analytics](dashboard/screenshots/05_prescriptive_analytics.png)
 
 ### Shot Allocation Decision
 
-![Shot Allocation Decision](screenshots/06_shot_allocation_decision.png)
+![Shot Allocation Decision](dashboard/screenshots/06_shot_allocation_decision.png)
 
 ### Out-of-Sample Evaluation and Strategic Recommendation
 
-![Strategic Recommendation](screenshots/07_strategic_recommendation.png)
+![Strategic Recommendation](dashboard/screenshots/07_strategic_recommendation.png)
 
 ## 8. Repository Structure
 
 ```text
 SHOTWISE/
-├── Pipeline/
+├── pipeline/
+│   └── data_pipeline.png
 ├── artifacts/
 ├── dashboard/
-├── screenshots/
-│   ├── 01_descriptive_analytics.png
-│   ├── 02_predictive_analytics.png
-│   ├── 03_actual_vs_predicted_scoring.png
-│   ├── 04_player_zone_filter.png
-│   ├── 05_prescriptive_analytics.png
-│   ├── 06_shot_allocation_decision.png
-│   └── 07_strategic_recommendation.png
-├── 2802437096_analysis.ipynb
+│   ├── app.py
+│   └── screenshots/
+│       ├── 01_descriptive_analytics.png
+│       ├── 02_predictive_analytics.png
+│       ├── 03_actual_vs_predicted_scoring.png
+│       ├── 04_player_zone_filter.png
+│       ├── 05_prescriptive_analytics.png
+│       ├── 06_shot_allocation_decision.png
+│       └── 07_strategic_recommendation.png
+├── notebook/
+│   └── 2802437096_analysis.ipynb
 ├── README.md
 └── requirements.txt
 ```
 
-- **Pipeline/** — Analytical pipeline files.
+- **pipeline/** — Analytical pipeline files.
 - **artifacts/** — Generated analytical artifacts.
 - **dashboard/** — Interactive Streamlit dashboard implementation.
-- **screenshots/** — Visual documentation of dashboard functionality.
-- **2802437096_analysis.ipynb** — Main analytical notebook.
+- **dashboard/screenshots/** — Visual documentation of dashboard functionality.
+- **notebook/2802437096_analysis.ipynb** — Main analytical notebook.
 - **requirements.txt** — Required Python dependencies.
 
 ## 9. Instructions to Run the Notebook
@@ -188,10 +191,19 @@ SHOTWISE/
 pip install -r requirements.txt
 ```
 
-3. Download the selected datasets from the original source repository if they are not included.
-4. Configure the dataset paths and project working directory according to the notebook.
-5. Open `2802437096_analysis.ipynb` using Google Colab or Jupyter Notebook.
-6. Restart the runtime and execute all cells sequentially.
+3. Download the three selected CSV files from the dataset source and place them in `data/raw/`.
+4. For Google Colab, place the project folder in Google Drive at `MyDrive/SHOTWISE`, or configure the `SHOTWISE_PROJECT_DIR` environment variable to the actual project root. For local Jupyter, start from the project root or its `notebook/` directory.
+5. Open `notebook/2802437096_analysis.ipynb`.
+6. Restart the runtime and run all cells sequentially. Save the notebook with outputs visible.
+7. The notebook writes processed data, the pipeline diagram, and analytical artifacts to their respective project directories. The complete artifact ZIP is saved in the project root.
+
+To launch the dashboard locally from the project root:
+
+```bash
+streamlit run dashboard/app.py
+```
+
+The raw datasets must be obtained separately if not included. Local execution requires compatible dependencies.
 
 ## 10. AI Usage Disclosure
 
@@ -203,7 +215,7 @@ No AI-generated or synthetic data is used in this project.
 
 ## 11. Project Status
 
-**Completed — Enterprise Analytics UAS Take-Home Project.**
+**Analytics and dashboard developed — final submission verification pending.**
 
 The project includes descriptive analytics, predictive modeling, prescriptive optimization, independent seasonal evaluation, an interactive dashboard, and supporting documentation.
 
